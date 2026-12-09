@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jogo da Memória - Retro</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Jogo da Memória</h1>
+
+        <p class="subtitle">
+            Encontre os pares e teste sua memória!
+        </p>
+
+        <section class="game-info">
+
+            <p>
+                Tentativas:
+                <span id="attempts">0</span>
+            </p>
+
+            <button id="restart" type="button">
+                Reiniciar
+            </button>
+
+        </section>
+
+        <section
+            id="game-board"
+            class="game-board"
+            aria-label="Tabuleiro do jogo da memória">
+        </section>
+
+        <p id="message" aria-live="polite"></p>
+
+    </main>
+
+</body>
+</html>

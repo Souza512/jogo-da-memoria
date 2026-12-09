@@ -1,0 +1,173 @@
+
+/* Tema MitsuAya */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #183D32;
+    color: #F4F0E8;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+    background: #244B3D;
+    padding: 28px;
+    border-radius: 20px;
+    border: 2px solid #9BCB91;
+}
+
+h1 {
+    font-size: 34px;
+    letter-spacing: 3px;
+    color: #F2A6C2;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #D5E5D2;
+    margin-bottom: 25px;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.game-info p {
+    color: #F4F0E8;
+    font-size: 18px;
+}
+
+#attempts {
+    color: #F2A6C2;
+    font-weight: bold;
+}
+
+#restart {
+    background: #F2A6C2;
+    color: #183D32;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#restart:hover {
+    background: #F7C5D6;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.card {
+    display: block;
+    width: 100%;
+    height: 120px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    perspective: 600px;
+}
+
+.card-inner {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+
+.card.flipped .card-inner,
+.card.matched .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backface-visibility: hidden;
+}
+
+.card-front {
+    background: #9BCB91;
+    color: #183D32;
+    font-size: 38px;
+    border: 2px solid #D5E5D2;
+}
+
+.card-back {
+    background: #F4F0E8;
+    transform: rotateY(180deg);
+    border: 2px solid #F2A6C2;
+    padding: 8px;
+}
+
+.card-back img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.card.matched .card-back {
+    border: 3px solid #F2A6C2;
+    background: #FCE5ED;
+}
+
+.card:disabled {
+    cursor: default;
+}
+
+#message {
+    margin-top: 25px;
+    color: #F2A6C2;
+    font-size: 18px;
+    font-weight: bold;
+    min-height: 25px;
+}
+
+@media (max-width: 450px) {
+    .card {
+        height: 85px;
+    }
+
+    .game-board {
+        gap: 8px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .container {
+        padding: 16px;
+    }
+}
